@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report an Issue | CivicConnect</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function(){
+      const t = localStorage.getItem('civic_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <section class="page-banner">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+      <div>
+        <h1>Report a Civic Issue</h1>
+        <p>Submit neighborhood problems directly to city authorities and receive an instant tracking token.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn btn-outline btn-sm" href="/my-complaints"><i class="fa-solid fa-folder-open"></i> My Complaints</a>
+        <a class="btn btn-outline btn-sm" href="/track"><i class="fa-solid fa-magnifying-glass"></i> Track by ID</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="card form-card wide">
+        <div id="form-view">
+          <div class="alert" id="alert" role="alert"></div>
+          <form id="report-form" novalidate>
+            <div class="form-grid">
+              <div class="field"><label for="name">Citizen Name</label><input id="name" readonly></div>
+              <div class="field"><label for="date">Date of Submission</label><input id="date" readonly></div>
+            </div>
+            <div class="field"><label for="category">Issue Category</label><select id="category" name="category" required></select></div>
+            <div class="field"><label for="title">Issue Title</label><input id="title" name="title" maxlength="100" placeholder="e.g. Deep pothole near main traffic junction" required></div>
+            <div class="field"><label for="description">Issue Description</label><textarea id="description" name="description" maxlength="1000" placeholder="Describe the problem, severity, and any hazards..." required></textarea></div>
+            <div class="field"><label for="location">Location / Landmark</label><input id="location" name="location" maxlength="150" placeholder="Street name, landmark, crossroad" required></div>
+            <div class="field"><label for="image">Attach Photo Evidence (optional)</label><input id="image" type="file" accept="image/*">
+              <div class="hint">Supported formats: JPG, PNG, WEBP, GIF (Max 3 MB).</div></div>
+            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Submit Complaint</button>
+          </form>
+        </div>
+        <div id="done-view" class="success-panel" style="display:none">
+          <div class="tick"><i class="fa-solid fa-circle-check"></i></div>
+          <h2>Complaint Successfully Logged!</h2>
+          <p>Please record your unique Complaint Tracking Token below:</p>
+          <div class="id-chip" id="done-id"></div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <a class="btn btn-cyan" id="done-track" href="/track"><i class="fa-solid fa-magnifying-glass"></i> Track This Complaint</a>
+            <a class="btn btn-outline" href="/my-complaints"><i class="fa-solid fa-folder-open"></i> My Complaints</a>
+            <a class="btn btn-outline" href="/report"><i class="fa-solid fa-plus"></i> Submit Another</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/main.js"></script>
+<script src="js/report.js"></script>
+</body>
+</html>

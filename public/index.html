@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CivicConnect – Civic Issues Reporting & Redressal</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function(){
+      const t = localStorage.getItem('civic_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge"><i class="fa-solid fa-city"></i> City Grievance & Municipal Redressal</div>
+        <h1>Your City, Your Voice, Your Responsibility.</h1>
+        <p class="lead">CivicConnect lets you report potholes, broken streetlights, garbage dumps and water problems in your neighbourhood, then follow each complaint until the authorities resolve it.</p>
+        <div class="hero-actions">
+          <a class="btn btn-cyan" href="/report"><i class="fa-solid fa-bullhorn"></i> Report an Issue</a>
+          <a class="btn btn-ghost-light" href="/track"><i class="fa-solid fa-magnifying-glass-location"></i> Track Complaint</a>
+        </div>
+      </div>
+      <form class="track-box" id="hero-track">
+        <h3><i class="fa-solid fa-magnifying-glass" style="color:var(--cyan)"></i> Quick Tracking</h3>
+        <p>Enter your complaint ID to view its real-time progress.</p>
+        <div class="track-row">
+          <input id="hero-id" placeholder="e.g. CC-2026-E36EC3" aria-label="Complaint ID" required>
+          <button class="btn btn-primary" type="submit">Track</button>
+        </div>
+        <div class="status-key">
+          <span><i class="dot pending"></i> Pending</span>
+          <span><i class="dot progress"></i> In Progress</span>
+          <span><i class="dot resolved"></i> Resolved</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>What can you report?</h2>
+        <p>Pick the category that fits. We will pre-fill the form for you.</p>
+      </div>
+      <div class="grid grid-4" id="category-cards"></div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="section grey">
+    <div class="container">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <p>From your phone to the right municipal desk in four simple steps.</p>
+      </div>
+      <div class="grid grid-4 steps">
+        <div class="card step">
+          <h3>Create an account</h3>
+          <p>Register with your email so we can link your complaints to you.</p>
+        </div>
+        <div class="card step">
+          <h3>Report the issue</h3>
+          <p>Describe the problem, add the location and attach a photo if you have one.</p>
+        </div>
+        <div class="card step">
+          <h3>Admin reviews it</h3>
+          <p>An administrator checks the complaint, updates the status and replies.</p>
+        </div>
+        <div class="card step">
+          <h3>Track until resolved</h3>
+          <p>Use your complaint ID to follow progress and read official responses.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Statistics Section -->
+  <section class="section stats">
+    <div class="container grid grid-4">
+      <div class="stat"><b id="st-total">0</b><span>Complaints reported</span></div>
+      <div class="stat"><b id="st-resolved">0</b><span>Resolved</span></div>
+      <div class="stat"><b id="st-progress">0</b><span>Being worked on</span></div>
+      <div class="stat"><b id="st-citizens">0</b><span>Registered citizens</span></div>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/main.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

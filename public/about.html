@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us | CivicConnect</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function(){
+      const t = localStorage.getItem('civic_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <section class="page-banner">
+    <div class="container">
+      <h1>About CivicConnect</h1>
+      <p>A unified, transparent civic ecosystem enabling residents and municipal authorities to collaborate seamlessly on neighborhood improvements.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container grid grid-2">
+      <div>
+        <h2>Why CivicConnect was Created</h2>
+        <p>In many urban areas, civic grievances remain unaddressed simply because citizens don't know which municipal department to contact, and officials lack a centralized, real-time tracking pipeline.</p>
+        <p>CivicConnect bridges this gap by unifying citizens, field teams, and administrative supervisors on a single transparent platform. Every grievance receives a verifiable unique token, an open chronological timeline, and official municipal responses.</p>
+        <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+          <a class="btn btn-cyan" href="/report"><i class="fa-solid fa-bullhorn"></i> Report an Issue</a>
+          <a class="btn btn-outline" href="/track"><i class="fa-solid fa-magnifying-glass"></i> Track Any Issue</a>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3><i class="fa-solid fa-eye" style="color:var(--cyan)"></i> Open Civic Transparency</h3>
+          <p>Every report follows an open 3-stage lifecycle: Pending Review, In Progress, and Resolved, with verifiable administrative comments.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa-solid fa-shield-halved" style="color:var(--indigo)"></i> Role-Based Security</h3>
+          <p>Citizen passwords are encrypted with bcrypt, sessions are guarded against fixation, and status transitions are restricted to verified city admins.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa-solid fa-moon" style="color:var(--sky)"></i> Adaptive Light & Dark Experience</h3>
+          <p>Built with accessible design contrast, responsive mobile navigation, and instant theme switching for day and night use.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/main.js"></script>
+</body>
+</html>

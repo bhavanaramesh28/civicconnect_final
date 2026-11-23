@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Citizen Account | CivicConnect</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function(){
+      const t = localStorage.getItem('civic_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+<header id="site-header"></header>
+<main class="section grey">
+  <div class="container">
+    <div class="card form-card">
+      <h2><i class="fa-solid fa-user-plus" style="color:var(--cyan)"></i> Create Citizen Account</h2>
+      <p class="sub">Register to submit community issues, track resolutions, and get updates.</p>
+      <div class="alert" id="alert" role="alert"></div>
+      <form data-auth="register" novalidate>
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input id="name" name="name" placeholder="e.g. Asha Sharma" autocomplete="name" required minlength="2">
+        </div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" required minlength="8">
+          <div class="hint">Minimum 8 characters.</div>
+        </div>
+        <div class="field">
+          <label for="confirm">Confirm Password</label>
+          <input id="confirm" name="confirm" type="password" placeholder="Re-enter password" autocomplete="new-password" required>
+        </div>
+        <button class="btn btn-primary" style="width:100%" type="submit"><i class="fa-solid fa-user-check"></i> Register Account</button>
+      </form>
+      <p class="alt-link">
+        Already registered? <a href="/login">Log in here</a> &bull; 
+        <a href="/admin-login">Admin Login</a>
+      </p>
+    </div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

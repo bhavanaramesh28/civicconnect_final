@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | CivicConnect</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function(){
+      const t = localStorage.getItem('civic_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <section class="page-banner">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+      <div>
+        <h1><i class="fa-solid fa-gauge-high" style="color:var(--cyan)"></i> Admin Dashboard</h1>
+        <p>Municipal Command Center: review complaints, manage workflows, and communicate resolution details.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn btn-outline btn-sm" href="/track"><i class="fa-solid fa-magnifying-glass"></i> Public Tracker</a>
+        <a class="btn btn-cyan btn-sm" href="/report"><i class="fa-solid fa-plus"></i> Submit Issue</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="summary">
+        <div class="card total"><b id="s-total">0</b><span>Total Complaints</span></div>
+        <div class="card pending"><b id="s-pending">0</b><span>Pending Review</span></div>
+        <div class="card progress"><b id="s-progress">0</b><span>In Progress</span></div>
+        <div class="card resolved"><b id="s-resolved">0</b><span>Resolved</span></div>
+      </div>
+      <form class="filters" id="filters">
+        <div><label for="f-search">Search by Complaint ID</label><input id="f-search" placeholder="e.g. CC-2026-..."></div>
+        <div><label for="f-category">Category</label><select id="f-category"></select></div>
+        <div>
+          <label for="f-status">Status</label>
+          <select id="f-status">
+            <option value="">All Statuses</option>
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Resolved</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-primary" type="submit"><i class="fa-solid fa-filter"></i> Apply</button>
+          <button class="btn btn-outline" type="button" id="f-reset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+        </div>
+      </form>
+      <div class="card table-wrap" style="padding:0">
+        <table>
+          <thead>
+            <tr>
+              <th>Complaint ID</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Citizen</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="rows">
+            <tr><td colspan="6" class="empty">Loading complaints queue...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="modal-backdrop" id="modal">
+  <div class="modal">
+    <button class="modal-close" id="m-close" aria-label="Close dialog"><i class="fa-solid fa-xmark"></i></button>
+    <div id="m-body"></div>
+  </div>
+</div>
+<footer id="site-footer"></footer>
+<script src="js/main.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

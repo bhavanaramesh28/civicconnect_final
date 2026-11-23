@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Track Complaint | CivicConnect</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function(){
+      const t = localStorage.getItem('civic_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <section class="page-banner">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+      <div>
+        <h1>Track a Complaint</h1>
+        <p>Enter the Complaint ID you received upon submission to view live status and municipal responses.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn btn-cyan btn-sm" href="/report"><i class="fa-solid fa-bullhorn"></i> Report New Issue</a>
+        <a class="btn btn-outline btn-sm" href="/my-complaints"><i class="fa-solid fa-folder-open"></i> My Complaints</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container" style="max-width:780px">
+      <form id="track-form" class="track-row" style="margin-bottom:24px">
+        <input id="track-id" placeholder="Enter Complaint ID (e.g. CC-2026-E36EC3)" aria-label="Complaint ID" required>
+        <button class="btn btn-primary" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Track Issue</button>
+      </form>
+      <div class="alert" id="alert" role="alert"></div>
+      <div id="result"></div>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/main.js"></script>
+<script src="js/track.js"></script>
+</body>
+</html>
