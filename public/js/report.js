@@ -34,7 +34,7 @@ form.addEventListener('submit', async (e) => {
     const res = await api('/api/complaints', { method: 'POST', body: data });
     document.getElementById('form-view').style.display = 'none';
     document.getElementById('done-id').textContent = res.complaintId;
-    document.getElementById('done-track').href = 'track.html?id=' + encodeURIComponent(res.complaintId);
+    document.getElementById('done-track').href = '/track?id=' + encodeURIComponent(res.complaintId);
     document.getElementById('done-view').style.display = 'block';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch (err) {

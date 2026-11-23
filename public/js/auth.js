@@ -19,9 +19,9 @@ form.addEventListener('submit', async (e) => {
   btn.disabled = true;
   try {
     await api('/api/auth/' + mode, { method: 'POST', body });
-    if (mode === 'register') location.href = 'login.html?registered=1';
-    else if (mode === 'login') location.href = 'my-complaints.html';
-    else location.href = 'admin-dashboard.html';
+    if (mode === 'register') location.href = '/login?registered=1';
+    else if (mode === 'login') location.href = '/my-complaints';
+    else location.href = '/admin';
   } catch (err) {
     showAlert(alertBox, 'error', err.message);
     btn.disabled = false;

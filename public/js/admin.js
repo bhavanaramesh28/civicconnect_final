@@ -24,7 +24,7 @@ async function loadComplaints() {
     current = (await api('/api/admin/complaints?' + params)).complaints;
   } catch (err) {
     // Session expired or not an admin -> go to the admin login page.
-    return (location.href = 'admin-login.html');
+    return (location.href = '/admin-login');
   }
   if (!current.length) {
     tbody.innerHTML = '<tr><td colspan="6" class="empty">No complaints match these filters.</td></tr>';

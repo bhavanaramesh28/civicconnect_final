@@ -11,7 +11,7 @@
 
     if (!complaints.length) {
       list.innerHTML = `<div class="card empty"><i class="fa-regular fa-folder-open"></i>
-        <p>You have not reported anything yet.</p><a class="btn btn-primary" href="report.html">Report your first issue</a></div>`;
+        <p>You have not reported anything yet.</p><a class="btn btn-primary" href="/report">Report your first issue</a></div>`;
       return;
     }
     list.innerHTML = complaints.map((c) => `
@@ -22,7 +22,7 @@
           <div class="meta"><i class="fa-solid fa-location-dot"></i>${esc(c.location)} &nbsp; <i class="fa-regular fa-clock"></i>${fmtDate(c.created_at)}</div>
         </div>
         <div class="side">${badge(c.status)}
-          <a class="btn btn-outline btn-sm" href="track.html?id=${encodeURIComponent(c.complaint_id)}">Track</a></div>
+          <a class="btn btn-outline btn-sm" href="/track?id=${encodeURIComponent(c.complaint_id)}">Track</a></div>
       </div>`).join('');
   } catch (err) {
     list.innerHTML = `<div class="alert alert-error show">${esc(err.message)}</div>`;
