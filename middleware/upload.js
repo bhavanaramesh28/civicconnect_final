@@ -2,12 +2,26 @@
 const multer = require('multer');
 const path = require('path');
 const crypto = require('crypto');
+const os = require('os');
+const fs = require('fs');
 
 const ALLOWED_TYPES = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif' };
 const MAX_SIZE = 3 * 1024 * 1024; // 3 MB
 
+// On Vercel, the filesystem is read-only; save uploads in /tmp
+const isVercel = Boolean(process.env.VERCEL);
+const uploadDir = isVercel
+  ? path.join(os.tmpdir(), 'civicconnect_uploads')
+  : path.join(__dirname, '..', 'uploads');
+
+try {
+  fs.mkdirSync(uploadDir, { recursive: true });
+} catch (e) {
+  console.warn('Could not create upload directory:', e.message);
+}
+
 const storage = multer.diskStorage({
-  destination: path.join(__dirname, '..', 'uploads'),
+  destination: (req, file, cb) => cb(null, uploadDir),
   // Random file name so users can never overwrite each other's files.
   filename: (req, file, cb) => cb(null, crypto.randomBytes(12).toString('hex') + ALLOWED_TYPES[file.mimetype])
 });
@@ -30,4 +44,4 @@ function handleUpload(req, res, next) {
   });
 }
 
-module.exports = { handleUpload };
+module.exports = { handleUpload, uploadDir };

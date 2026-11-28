@@ -21,8 +21,27 @@
 <main class="section grey">
   <div class="container">
     <div class="card form-card">
-      <h2><i class="fa-solid fa-users" style="color:var(--cyan)"></i> Citizen Login</h2>
+      <h2><i class="fa-solid fa-users" style="color:var(--cyan)"></i> <span data-i18n="nav_citizen_login">Citizen Login</span></h2>
       <p class="sub">Log in to report issues, upload photos, and manage your personal complaints.</p>
+      
+      <!-- Demo Credentials Helper Card (Citizen Only) -->
+      <div class="demo-card">
+        <div class="demo-title">
+          <i class="fa-solid fa-key"></i> Quick Citizen Demo Access
+        </div>
+        <div class="demo-desc">
+          Click below to auto-fill verified sample citizen credentials:
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <button type="button" class="btn btn-outline btn-sm demo-fill-btn" id="demo-fill-citizen">
+            <i class="fa-solid fa-user-check"></i> Fill Citizen Demo
+          </button>
+        </div>
+        <div class="demo-info">
+          Demo Citizen: <code>asha@test.com</code> / <code>Citizen@123</code>
+        </div>
+      </div>
+
       <div class="alert" id="alert" role="alert"></div>
       <form data-auth="login" novalidate>
         <div class="field">
@@ -35,11 +54,15 @@
         </div>
         <button class="btn btn-primary" style="width:100%" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Log in as Citizen</button>
       </form>
-      <p class="alt-link">
+      <p class="alt-link" style="margin-top:16px">
         New citizen? <a href="/register">Create an account</a> &bull; 
-        <a href="/admin-login"><i class="fa-solid fa-shield-halved"></i> Admin Login</a> &bull; 
         <a href="/track">Track Complaint</a>
       </p>
+      <div style="text-align:center;margin-top:14px;border-top:1px solid var(--border);padding-top:14px">
+        <a href="/home" class="btn btn-ghost-light btn-sm" style="display:inline-flex;align-items:center;gap:6px">
+          <i class="fa-solid fa-house"></i> Continue to Home as Guest &rarr;
+        </a>
+      </div>
     </div>
   </div>
 </main>

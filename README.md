@@ -79,3 +79,17 @@ To reset everything, stop the server and delete `civicconnect.db` and the files 
 | 16 | Mark resolved | Click "Mark as resolved" | Status Resolved; citizen's tracking page shows the full timeline and the response |
 | 17 | Database storage | Open `civicconnect.db` | Rows in `users` (password_hash is scrambled, not plain text) and `complaints` |
 | 18 | Admin API protection | While logged in as a citizen, open http://localhost:3000/api/admin/stats | JSON: `{"error":"Admins only."}` |
+
+## 6. Deploying to Vercel
+
+The repository is pre-configured for one-click Vercel deployment:
+
+1. Push your project to **GitHub**.
+2. Go to [vercel.com](https://vercel.com) and click **"Add New..." > "Project"**.
+3. Import your GitHub repository.
+4. Leave the Framework Preset as **"Other"** (or auto-detected).
+5. (Optional) In **Environment Variables**, add:
+   * `SESSION_SECRET` = any random secure string.
+6. Click **Deploy**.
+
+Vercel will automatically read `vercel.json`, route requests to `api/index.js`, serve all static files and UI pages, and initialize the SQLite database seamlessly.

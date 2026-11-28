@@ -22,20 +22,25 @@
   <section class="page-banner">
     <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
       <div>
-        <h1>Track a Complaint</h1>
+        <h1 data-i18n="nav_track">Track a Complaint</h1>
         <p>Enter the Complaint ID you received upon submission to view live status and municipal responses.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <a class="btn btn-cyan btn-sm" href="/report"><i class="fa-solid fa-bullhorn"></i> Report New Issue</a>
-        <a class="btn btn-outline btn-sm" href="/my-complaints"><i class="fa-solid fa-folder-open"></i> My Complaints</a>
+        <a class="btn btn-cyan btn-sm" href="/report"><i class="fa-solid fa-bullhorn"></i> <span data-i18n="hero_report_btn">Report New Issue</span></a>
+        <a class="btn btn-outline btn-sm" href="/my-complaints"><i class="fa-solid fa-folder-open"></i> <span data-i18n="nav_my_complaints">My Complaints</span></a>
       </div>
     </div>
   </section>
   <section class="section">
     <div class="container" style="max-width:780px">
       <form id="track-form" class="track-row" style="margin-bottom:24px">
-        <input id="track-id" placeholder="Enter Complaint ID (e.g. CC-2026-E36EC3)" aria-label="Complaint ID" required>
-        <button class="btn btn-primary" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Track Issue</button>
+        <div class="input-with-voice" style="flex:1">
+          <input id="track-id" placeholder="Enter Complaint ID (e.g. CC-2026-E36EC3)" aria-label="Complaint ID" required>
+          <button type="button" class="voice-mic-btn" data-target="track-id" aria-label="Voice input for complaint ID" title="Speak Complaint ID">
+            <i class="fa-solid fa-microphone"></i>
+          </button>
+        </div>
+        <button class="btn btn-primary" type="submit"><i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="track_btn">Track Issue</span></button>
       </form>
       <div class="alert" id="alert" role="alert"></div>
       <div id="result"></div>

@@ -22,12 +22,12 @@
   <section class="page-banner">
     <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
       <div>
-        <h1><i class="fa-solid fa-gauge-high" style="color:var(--cyan)"></i> Admin Dashboard</h1>
+        <h1><i class="fa-solid fa-gauge-high" style="color:var(--cyan)"></i> <span data-i18n="nav_admin">Admin Dashboard</span></h1>
         <p>Municipal Command Center: review complaints, manage workflows, and communicate resolution details.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <a class="btn btn-outline btn-sm" href="/track"><i class="fa-solid fa-magnifying-glass"></i> Public Tracker</a>
-        <a class="btn btn-cyan btn-sm" href="/report"><i class="fa-solid fa-plus"></i> Submit Issue</a>
+        <a class="btn btn-outline btn-sm" href="/track"><i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="nav_track">Public Tracker</span></a>
+        <a class="btn btn-cyan btn-sm" href="/report"><i class="fa-solid fa-plus"></i> <span data-i18n="hero_report_btn">Submit Issue</span></a>
       </div>
     </div>
   </section>
@@ -40,7 +40,15 @@
         <div class="card resolved"><b id="s-resolved">0</b><span>Resolved</span></div>
       </div>
       <form class="filters" id="filters">
-        <div><label for="f-search">Search by Complaint ID</label><input id="f-search" placeholder="e.g. CC-2026-..."></div>
+        <div>
+          <label for="f-search">Search by Complaint ID</label>
+          <div class="input-with-voice">
+            <input id="f-search" placeholder="e.g. CC-2026-...">
+            <button type="button" class="voice-mic-btn" data-target="f-search" aria-label="Voice input for search" title="Speak Complaint ID">
+              <i class="fa-solid fa-microphone"></i>
+            </button>
+          </div>
+        </div>
         <div><label for="f-category">Category</label><select id="f-category"></select></div>
         <div>
           <label for="f-status">Status</label>
@@ -51,7 +59,7 @@
             <option>Resolved</option>
           </select>
         </div>
-        <div style="display:flex;gap:8px">
+        <div style="display:flex;gap:8px;align-items:flex-end">
           <button class="btn btn-primary" type="submit"><i class="fa-solid fa-filter"></i> Apply</button>
           <button class="btn btn-outline" type="button" id="f-reset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
         </div>

@@ -1,4 +1,9 @@
 // database.js - opens the SQLite file, creates tables and seeds the admin account.
+const os = require('os');
+const fs = require('fs');
+const path = require('path');
+const bcrypt = require('bcryptjs');
+
 let Database;
 try {
   Database = require('better-sqlite3');
@@ -25,12 +30,27 @@ try {
     }
   };
 }
-const bcrypt = require('bcryptjs');
-const path = require('path');
 
-// The database is one file. It is created automatically the first time you run the server.
-const db = new Database(path.join(__dirname, 'civicconnect.db'));
-db.pragma('journal_mode = WAL');
+// In serverless environments like Vercel, the project root is read-only; use /tmp
+const isVercel = Boolean(process.env.VERCEL);
+let dbPath = path.join(__dirname, 'civicconnect.db');
+
+if (isVercel) {
+  const tmpDbPath = path.join(os.tmpdir(), 'civicconnect.db');
+  const seedDbPath = path.join(__dirname, 'civicconnect.db');
+
+  if (!fs.existsSync(tmpDbPath) && fs.existsSync(seedDbPath)) {
+    try {
+      fs.copyFileSync(seedDbPath, tmpDbPath);
+    } catch (e) {
+      console.warn('Could not copy seed database to /tmp:', e.message);
+    }
+  }
+  dbPath = tmpDbPath;
+}
+
+const db = new Database(dbPath);
+db.pragma(isVercel ? 'journal_mode = MEMORY' : 'journal_mode = WAL');
 db.pragma('foreign_keys = ON'); // makes the user -> complaints relationship enforced
 
 db.exec(`
@@ -75,6 +95,15 @@ if (!db.prepare('SELECT id FROM users WHERE role = ?').get('admin')) {
   db.prepare('INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)')
     .run('CivicConnect Admin', ADMIN_EMAIL, bcrypt.hashSync(ADMIN_PASSWORD, 10), 'admin');
   console.log(`Default admin created -> ${ADMIN_EMAIL} / ${ADMIN_PASSWORD}`);
+}
+
+// Create a default demo citizen account if not present
+const DEMO_CITIZEN_EMAIL = 'asha@test.com';
+const DEMO_CITIZEN_PASSWORD = 'Citizen@123';
+if (!db.prepare('SELECT id FROM users WHERE email = ?').get(DEMO_CITIZEN_EMAIL)) {
+  db.prepare('INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)')
+    .run('Asha Sharma', DEMO_CITIZEN_EMAIL, bcrypt.hashSync(DEMO_CITIZEN_PASSWORD, 10), 'citizen');
+  console.log(`Default demo citizen created -> ${DEMO_CITIZEN_EMAIL} / ${DEMO_CITIZEN_PASSWORD}`);
 }
 
 module.exports = db;

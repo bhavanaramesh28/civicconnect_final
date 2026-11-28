@@ -24,24 +24,29 @@
     <div class="container hero-grid">
       <div>
         <div class="hero-badge"><i class="fa-solid fa-city"></i> City Grievance & Municipal Redressal</div>
-        <h1>Your City, Your Voice, Your Responsibility.</h1>
-        <p class="lead">CivicConnect lets you report potholes, broken streetlights, garbage dumps and water problems in your neighbourhood, then follow each complaint until the authorities resolve it.</p>
+        <h1 data-i18n="hero_title">Your City, Your Voice, Your Responsibility.</h1>
+        <p class="lead" data-i18n="hero_lead">CivicConnect lets you report potholes, broken streetlights, garbage dumps and water problems in your neighbourhood, then follow each complaint until the authorities resolve it.</p>
         <div class="hero-actions">
-          <a class="btn btn-cyan" href="/report"><i class="fa-solid fa-bullhorn"></i> Report an Issue</a>
-          <a class="btn btn-ghost-light" href="/track"><i class="fa-solid fa-magnifying-glass-location"></i> Track Complaint</a>
+          <a class="btn btn-cyan" href="/report"><i class="fa-solid fa-bullhorn"></i> <span data-i18n="hero_report_btn">Report an Issue</span></a>
+          <a class="btn btn-ghost-light" href="/track"><i class="fa-solid fa-magnifying-glass-location"></i> <span data-i18n="hero_track_btn">Track Complaint</span></a>
         </div>
       </div>
       <form class="track-box" id="hero-track">
-        <h3><i class="fa-solid fa-magnifying-glass" style="color:var(--cyan)"></i> Quick Tracking</h3>
-        <p>Enter your complaint ID to view its real-time progress.</p>
+        <h3><i class="fa-solid fa-magnifying-glass" style="color:var(--cyan)"></i> <span data-i18n="quick_tracking">Quick Tracking</span></h3>
+        <p data-i18n="quick_tracking_desc">Enter your complaint ID to view its real-time progress.</p>
         <div class="track-row">
-          <input id="hero-id" placeholder="e.g. CC-2026-E36EC3" aria-label="Complaint ID" required>
-          <button class="btn btn-primary" type="submit">Track</button>
+          <div class="input-with-voice" style="flex:1">
+            <input id="hero-id" placeholder="e.g. CC-2026-E36EC3" aria-label="Complaint ID" required>
+            <button type="button" class="voice-mic-btn" data-target="hero-id" aria-label="Voice input for complaint ID" title="Speak Complaint ID">
+              <i class="fa-solid fa-microphone"></i>
+            </button>
+          </div>
+          <button class="btn btn-primary" type="submit" data-i18n="track_btn">Track</button>
         </div>
         <div class="status-key">
-          <span><i class="dot pending"></i> Pending</span>
-          <span><i class="dot progress"></i> In Progress</span>
-          <span><i class="dot resolved"></i> Resolved</span>
+          <span><i class="dot pending"></i> <span data-i18n="status_pending">Pending</span></span>
+          <span><i class="dot progress"></i> <span data-i18n="status_progress">In Progress</span></span>
+          <span><i class="dot resolved"></i> <span data-i18n="status_resolved">Resolved</span></span>
         </div>
       </form>
     </div>
@@ -51,8 +56,8 @@
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <h2>What can you report?</h2>
-        <p>Pick the category that fits. We will pre-fill the form for you.</p>
+        <h2 data-i18n="what_can_report">What can you report?</h2>
+        <p data-i18n="what_can_report_desc">Pick the category that fits. We will pre-fill the form for you.</p>
       </div>
       <div class="grid grid-4" id="category-cards"></div>
     </div>
@@ -62,8 +67,8 @@
   <section class="section grey">
     <div class="container">
       <div class="section-head">
-        <h2>How it works</h2>
-        <p>From your phone to the right municipal desk in four simple steps.</p>
+        <h2 data-i18n="how_it_works">How it works</h2>
+        <p data-i18n="how_it_works_desc">From your phone to the right municipal desk in four simple steps.</p>
       </div>
       <div class="grid grid-4 steps">
         <div class="card step">
@@ -89,10 +94,10 @@
   <!-- Live Statistics Section -->
   <section class="section stats">
     <div class="container grid grid-4">
-      <div class="stat"><b id="st-total">0</b><span>Complaints reported</span></div>
-      <div class="stat"><b id="st-resolved">0</b><span>Resolved</span></div>
-      <div class="stat"><b id="st-progress">0</b><span>Being worked on</span></div>
-      <div class="stat"><b id="st-citizens">0</b><span>Registered citizens</span></div>
+      <div class="stat"><b id="st-total">0</b><span data-i18n="stat_reported">Complaints reported</span></div>
+      <div class="stat"><b id="st-resolved">0</b><span data-i18n="stat_resolved">Resolved</span></div>
+      <div class="stat"><b id="st-progress">0</b><span data-i18n="stat_working">Being worked on</span></div>
+      <div class="stat"><b id="st-citizens">0</b><span data-i18n="stat_citizens">Registered citizens</span></div>
     </div>
   </section>
 </main>

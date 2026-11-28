@@ -22,12 +22,12 @@
   <section class="page-banner">
     <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
       <div>
-        <h1>Report a Civic Issue</h1>
+        <h1 data-i18n="hero_report_btn">Report a Civic Issue</h1>
         <p>Submit neighborhood problems directly to city authorities and receive an instant tracking token.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <a class="btn btn-outline btn-sm" href="/my-complaints"><i class="fa-solid fa-folder-open"></i> My Complaints</a>
-        <a class="btn btn-outline btn-sm" href="/track"><i class="fa-solid fa-magnifying-glass"></i> Track by ID</a>
+        <a class="btn btn-outline btn-sm" href="/my-complaints"><i class="fa-solid fa-folder-open"></i> <span data-i18n="nav_my_complaints">My Complaints</span></a>
+        <a class="btn btn-outline btn-sm" href="/track"><i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="nav_track">Track by ID</span></a>
       </div>
     </div>
   </section>
@@ -41,10 +41,44 @@
               <div class="field"><label for="name">Citizen Name</label><input id="name" readonly></div>
               <div class="field"><label for="date">Date of Submission</label><input id="date" readonly></div>
             </div>
-            <div class="field"><label for="category">Issue Category</label><select id="category" name="category" required></select></div>
-            <div class="field"><label for="title">Issue Title</label><input id="title" name="title" maxlength="100" placeholder="e.g. Deep pothole near main traffic junction" required></div>
-            <div class="field"><label for="description">Issue Description</label><textarea id="description" name="description" maxlength="1000" placeholder="Describe the problem, severity, and any hazards..." required></textarea></div>
-            <div class="field"><label for="location">Location / Landmark</label><input id="location" name="location" maxlength="150" placeholder="Street name, landmark, crossroad" required></div>
+            <div class="field">
+              <label for="category">Issue Category</label>
+              <select id="category" name="category" required></select>
+            </div>
+            
+            <!-- Issue Title with Voice Dictation Button -->
+            <div class="field">
+              <label for="title">Issue Title <span style="font-size:0.85rem;color:var(--cyan);font-weight:normal">(or speak with mic)</span></label>
+              <div class="input-with-voice">
+                <input id="title" name="title" maxlength="100" placeholder="e.g. Deep pothole near main traffic junction" required>
+                <button type="button" class="voice-mic-btn" data-target="title" aria-label="Voice input for title" title="Click to speak and dictate title">
+                  <i class="fa-solid fa-microphone"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Issue Description with Voice Dictation Button -->
+            <div class="field">
+              <label for="description">Issue Description <span style="font-size:0.85rem;color:var(--cyan);font-weight:normal">(voice dictation supported)</span></label>
+              <div class="input-with-voice">
+                <textarea id="description" name="description" maxlength="1000" placeholder="Describe the problem, severity, and any hazards..." required></textarea>
+                <button type="button" class="voice-mic-btn" data-target="description" aria-label="Voice input for description" title="Click to speak and dictate description">
+                  <i class="fa-solid fa-microphone"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Location with Voice Dictation Button -->
+            <div class="field">
+              <label for="location">Location / Landmark <span style="font-size:0.85rem;color:var(--cyan);font-weight:normal">(or speak location)</span></label>
+              <div class="input-with-voice">
+                <input id="location" name="location" maxlength="150" placeholder="Street name, landmark, crossroad" required>
+                <button type="button" class="voice-mic-btn" data-target="location" aria-label="Voice input for location" title="Click to speak and dictate location">
+                  <i class="fa-solid fa-microphone"></i>
+                </button>
+              </div>
+            </div>
+
             <div class="field"><label for="image">Attach Photo Evidence (optional)</label><input id="image" type="file" accept="image/*">
               <div class="hint">Supported formats: JPG, PNG, WEBP, GIF (Max 3 MB).</div></div>
             <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Submit Complaint</button>

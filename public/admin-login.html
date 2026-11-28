@@ -21,8 +21,22 @@
 <main class="section grey">
   <div class="container">
     <div class="card form-card">
-      <h2><i class="fa-solid fa-shield-halved" style="color:var(--indigo)"></i> Administrator Portal</h2>
+      <h2><i class="fa-solid fa-shield-halved" style="color:var(--indigo)"></i> <span data-i18n="nav_admin_login">Administrator Portal</span></h2>
       <p class="sub">Authorized city municipal staff and department supervisors only.</p>
+
+      <!-- Admin Demo Credentials Helper Card -->
+      <div class="demo-card">
+        <div class="demo-title">
+          <i class="fa-solid fa-shield-check"></i> Demo Admin Access
+        </div>
+        <div class="demo-desc">
+          Municipal Staff Demo: <code>admin@civicconnect.com</code> / <code>Admin@123</code>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm demo-fill-btn" id="demo-fill-admin">
+          <i class="fa-solid fa-key"></i> Auto-Fill Admin Credentials
+        </button>
+      </div>
+
       <div class="alert" id="alert" role="alert"></div>
       <form data-auth="admin-login" novalidate>
         <div class="field">
@@ -35,7 +49,7 @@
         </div>
         <button class="btn btn-primary" style="width:100%" type="submit"><i class="fa-solid fa-shield-halved"></i> Log in to Dashboard</button>
       </form>
-      <p class="alt-link">
+      <p class="alt-link" style="margin-top:16px">
         Citizen user? <a href="/login">Citizen Login</a> &bull; 
         <a href="/track">Public Tracking</a> &bull; 
         <a href="/home">Home</a>

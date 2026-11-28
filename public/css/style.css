@@ -1247,3 +1247,249 @@ tbody tr:hover {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   DEMO CREDENTIALS CARD
+   ========================================================================== */
+.demo-card {
+  margin-bottom: 22px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--sky-light);
+  border: 1.5px dashed var(--cyan);
+  transition: background 0.3s, border-color 0.3s;
+}
+.demo-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  color: var(--text-title);
+}
+.demo-card p {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.demo-card code {
+  background: var(--surface);
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  font-weight: 700;
+  color: var(--navy);
+}
+.demo-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   LANGUAGE SELECTOR
+   ========================================================================== */
+.lang-selector-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.lang-selector-wrap i {
+  color: var(--cyan);
+  font-size: 0.95rem;
+}
+.lang-select {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-glass);
+  color: var(--text);
+  font: 600 0.84rem var(--font-body);
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: auto;
+}
+.lang-select:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px var(--cyan-glow);
+}
+
+/* ==========================================================================
+   VOICE ASSISTANT & DICTATION BUTTONS
+   ========================================================================== */
+.voice-cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--cyan);
+  background: rgba(0, 184, 217, 0.12);
+  color: var(--text-title);
+  font: 700 0.85rem var(--font-body);
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+}
+.voice-cmd-btn i {
+  color: var(--cyan);
+  font-size: 0.95rem;
+}
+.voice-cmd-btn:hover {
+  background: var(--cyan);
+  color: #040810;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px var(--cyan-glow);
+}
+.voice-cmd-btn:hover i {
+  color: #040810;
+}
+
+/* Inline Input Voice Dictation Button */
+.input-with-voice {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+.input-with-voice input,
+.input-with-voice textarea {
+  padding-right: 46px !important;
+}
+.voice-mic-btn {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+  z-index: 2;
+}
+.voice-mic-btn:hover {
+  background: var(--sky-light);
+  color: var(--cyan);
+  border-color: var(--cyan);
+  transform: scale(1.08);
+}
+.voice-mic-btn.listening {
+  background: #EF4444 !important;
+  color: #FFFFFF !important;
+  border-color: #EF4444 !important;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+  animation: micPulse 1.2s infinite ease-in-out;
+}
+@keyframes micPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); box-shadow: 0 0 18px rgba(239, 68, 68, 0.8); }
+  100% { transform: scale(1); }
+}
+
+/* Voice Commands Modal Overlay */
+.voice-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 11, 20, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+.voice-modal-backdrop.open {
+  display: flex;
+}
+.voice-modal {
+  background: var(--surface-glass);
+  border: 1px solid var(--surface-glass-border);
+  border-radius: 24px;
+  width: min(520px, 94%);
+  padding: 36px 30px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.voice-modal-icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: rgba(0, 184, 217, 0.15);
+  border: 2px solid var(--cyan);
+  color: var(--cyan);
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  margin: 0 auto 20px;
+  box-shadow: 0 0 25px var(--cyan-glow);
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 15px var(--cyan-glow); }
+  50% { box-shadow: 0 0 35px var(--cyan-glow); transform: scale(1.05); }
+  100% { box-shadow: 0 0 15px var(--cyan-glow); }
+}
+.soundwave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  margin: 16px 0;
+}
+.soundwave-bar {
+  width: 4px;
+  height: 8px;
+  background: var(--cyan);
+  border-radius: 999px;
+  animation: soundwaveAnim 1s infinite ease-in-out;
+}
+.soundwave-bar:nth-child(2) { animation-delay: 0.15s; }
+.soundwave-bar:nth-child(3) { animation-delay: 0.3s; }
+.soundwave-bar:nth-child(4) { animation-delay: 0.45s; }
+.soundwave-bar:nth-child(5) { animation-delay: 0.2s; }
+@keyframes soundwaveAnim {
+  0%, 100% { height: 8px; }
+  50% { height: 32px; background: var(--indigo); }
+}
+.voice-transcript {
+  min-height: 48px;
+  padding: 10px 14px;
+  background: var(--grey);
+  border-radius: 10px;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--text-title);
+  margin-bottom: 20px;
+}
+.voice-hints {
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.voice-hints strong {
+  color: var(--text-title);
+  display: block;
+  margin-bottom: 6px;
+}
+.voice-hints ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.voice-hints li {
+  margin-bottom: 4px;
+}

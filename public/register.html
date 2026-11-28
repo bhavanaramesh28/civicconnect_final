@@ -21,8 +21,22 @@
 <main class="section grey">
   <div class="container">
     <div class="card form-card">
-      <h2><i class="fa-solid fa-user-plus" style="color:var(--cyan)"></i> Create Citizen Account</h2>
+      <h2><i class="fa-solid fa-user-plus" style="color:var(--cyan)"></i> <span data-i18n="nav_register">Create Citizen Account</span></h2>
       <p class="sub">Register to submit community issues, track resolutions, and get updates.</p>
+      
+      <!-- Quick Demo Auto-Fill -->
+      <div class="demo-card">
+        <div class="demo-title">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Quick Testing Option
+        </div>
+        <div class="demo-desc">
+          Generate an instant sample citizen profile to test registration:
+        </div>
+        <button type="button" class="btn btn-outline btn-sm demo-fill-btn" id="demo-fill-register">
+          <i class="fa-solid fa-bolt"></i> Auto-Generate Demo Details
+        </button>
+      </div>
+
       <div class="alert" id="alert" role="alert"></div>
       <form data-auth="register" novalidate>
         <div class="field">
@@ -44,10 +58,15 @@
         </div>
         <button class="btn btn-primary" style="width:100%" type="submit"><i class="fa-solid fa-user-check"></i> Register Account</button>
       </form>
-      <p class="alt-link">
+      <p class="alt-link" style="margin-top:16px">
         Already registered? <a href="/login">Log in here</a> &bull; 
-        <a href="/admin-login">Admin Login</a>
+        <a href="/track">Track Complaint</a>
       </p>
+      <div style="text-align:center;margin-top:14px;border-top:1px solid var(--border);padding-top:14px">
+        <a href="/home" class="btn btn-ghost-light btn-sm" style="display:inline-flex;align-items:center;gap:6px">
+          <i class="fa-solid fa-house"></i> Continue to Home as Guest &rarr;
+        </a>
+      </div>
     </div>
   </div>
 </main>
